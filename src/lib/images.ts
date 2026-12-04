@@ -7,6 +7,11 @@ export type SiteImage = {
 };
 
 export const LOCAL_IMAGES = {
+  hero: {
+    src: "/images/hero-background.jpg",
+    alt: "Modern commercial kitchen in the UAE — professional grease management services",
+    priority: true,
+  },
   beforeAfter: {
     src: "/images/grease-trap-before-after.jpg",
     alt: "Before and after comparison of a commercial kitchen grease trap cleaning in the UAE",

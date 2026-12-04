@@ -29,7 +29,7 @@ export function StitchTicker({
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-y-2 text-label-code font-label-code uppercase tracking-wider">
         <div className="flex items-center gap-space-sm text-secondary-fixed">
           <span className="inline-block w-2 h-2 rounded-full bg-secondary-fixed animate-pulse" />
-          <span>{SITE_NAME} — Canada commercial kitchens</span>
+          <span>{SITE_NAME} — UAE Commercial Kitchen Services</span>
         </div>
         <div className="flex flex-wrap items-center gap-space-md text-surface-variant">
           {stats?.slice(0, 2).map((s) => (
@@ -239,9 +239,9 @@ export function StitchCityGrid({ links, id = "coverage" }: { links: InternalLink
       <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
         <StitchSectionHeading
           align="center"
-          eyebrow="Local coverage"
-          title="Technicians in cities across Canada"
-          description="Pick your area for local scheduling, or call for multi-unit support."
+          eyebrow="Service coverage"
+          title="Technicians across every emirate"
+          description="Pick your area for local scheduling, or WhatsApp us for multi-location support."
         />
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-space-sm">
           {links.map((link) => (
