@@ -1,0 +1,263 @@
+/* UAE Premium — Warm elegant motion — respects prefers-reduced-motion */
+
+@keyframes stitch-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stitch-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes stitch-orb-drift-a {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-3%, 4%) scale(1.06);
+  }
+}
+
+@keyframes stitch-orb-drift-b {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(4%, -3%) scale(1.04);
+  }
+}
+
+@keyframes stitch-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes stitch-grid-pan {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(32px);
+  }
+}
+
+@keyframes copper-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes warm-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 hsla(34, 50%, 54%, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 8px hsla(34, 50%, 54%, 0);
+  }
+}
+
+@layer utilities {
+  .stitch-animate-in {
+    animation: stitch-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .stitch-animate-in-slow {
+    animation: stitch-fade-up 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .stitch-animate-fade {
+    animation: stitch-fade-in 0.85s ease both;
+  }
+
+  .stitch-delay-1 {
+    animation-delay: 0.08s;
+  }
+  .stitch-delay-2 {
+    animation-delay: 0.16s;
+  }
+  .stitch-delay-3 {
+    animation-delay: 0.24s;
+  }
+  .stitch-delay-4 {
+    animation-delay: 0.32s;
+  }
+  .stitch-delay-5 {
+    animation-delay: 0.4s;
+  }
+  .stitch-delay-6 {
+    animation-delay: 0.48s;
+  }
+
+  /* Hero — dark navy with warm copper accents */
+  .stitch-hero-shell {
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 20%, hsla(34, 50%, 54%, 0.12), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 90% 10%, hsla(215, 50%, 15%, 0.6), transparent 50%),
+      linear-gradient(165deg, #0c1a2a 0%, #132238 45%, #1a2d45 100%);
+  }
+
+  .stitch-hero-grid {
+    background-image:
+      linear-gradient(hsla(40, 20%, 90%, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsla(40, 20%, 90%, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+    animation: stitch-grid-pan 28s linear infinite;
+  }
+
+  .stitch-hero-orb-a {
+    animation: stitch-orb-drift-a 20s ease-in-out infinite;
+  }
+
+  .stitch-hero-orb-b {
+    animation: stitch-orb-drift-b 24s ease-in-out infinite;
+  }
+
+  /* Warm copper glow around hero image */
+  .stitch-hero-image-glow {
+    box-shadow: 0 24px 56px hsla(34, 50%, 40%, 0.2);
+    background: linear-gradient(
+      120deg,
+      hsla(34, 50%, 40%, 0.6),
+      hsla(34, 60%, 60%, 0.5),
+      hsla(40, 20%, 90%, 0.3),
+      hsla(34, 50%, 40%, 0.6)
+    );
+    background-size: 300% 300%;
+    animation: stitch-gradient-shift 12s ease infinite;
+  }
+
+  /* Warm mesh background for sections */
+  .stitch-section-mesh {
+    background:
+      radial-gradient(circle at 20% 80%, hsla(34, 50%, 54%, 0.06), transparent 45%),
+      radial-gradient(circle at 80% 20%, hsla(30, 25%, 90%, 0.5), transparent 40%),
+      #f8f5f0;
+  }
+
+  /* CTA card with warm glow effects */
+  .stitch-cta-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .stitch-cta-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(circle at 100% 0%, hsla(34, 50%, 54%, 0.15), transparent 55%);
+    pointer-events: none;
+  }
+
+  .stitch-cta-card::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: -80px;
+    bottom: -120px;
+    border-radius: 50%;
+    background: hsla(34, 50%, 54%, 0.08);
+    filter: blur(50px);
+    animation: stitch-orb-drift-b 22s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .stitch-cta-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Elegant card lift with warm shadow */
+  .stitch-card-lift {
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.3s ease;
+  }
+
+  .stitch-card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px hsla(34, 30%, 40%, 0.1);
+  }
+
+  /* Copper shimmer effect for CTA buttons */
+  .copper-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .copper-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      hsla(40, 60%, 80%, 0.3) 45%,
+      hsla(40, 60%, 80%, 0.3) 55%,
+      transparent 65%
+    );
+    background-size: 200% 100%;
+    animation: copper-shimmer 3s ease-in-out infinite;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  /* Warm glow on hover for interactive elements */
+  .warm-glow-hover {
+    transition: box-shadow 0.3s ease;
+  }
+
+  .warm-glow-hover:hover {
+    box-shadow:
+      0 0 0 1px hsla(34, 50%, 54%, 0.2),
+      0 8px 24px hsla(34, 30%, 40%, 0.12);
+  }
+
+  /* Warm pulse for attention-grabbing CTAs */
+  .warm-pulse {
+    animation: warm-pulse 2.5s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stitch-animate-in,
+  .stitch-animate-in-slow,
+  .stitch-animate-fade,
+  .stitch-hero-grid,
+  .stitch-hero-orb-a,
+  .stitch-hero-orb-b,
+  .stitch-hero-image-glow,
+  .stitch-cta-card::after,
+  .copper-shimmer::after,
+  .warm-pulse {
+    animation: none !important;
+  }
+
+  .stitch-card-lift:hover {
+    transform: none;
+  }
+}
